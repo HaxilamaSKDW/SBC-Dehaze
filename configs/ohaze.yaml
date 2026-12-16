@@ -1,0 +1,113 @@
+DATASET:
+  PATCH_SIZE: 256
+  H4K_PATCH_SIZE: 256
+  H4K_STRONG_AUG: false
+  H4K_USE_JSON: false
+  TRAIN_CLEAN_DIR: data/ohaze/train/target
+  TRAIN_HAZE_DIR: data/ohaze/train/input
+  TRAIN_REPEAT_FACTOR: 20
+  TRAIN_JSON_PATH: ''
+  VAL_CLEAN_DIR: data/ohaze/test/target
+  VAL_HAZE_DIR: data/ohaze/test/input
+  VAL_MAX_SIZE: 1600
+LOGGING:
+  CHECKPOINT_DIR: checkpoints/ohaze
+  LOG_DIR: logs/ohaze
+  USE_TENSORBOARD: false
+  SAVE_TB_IMAGES: false
+  VAL_FREQ: 5
+MODEL:
+  CURVE_CLAMP_EACH_STEP: false
+  CURVE_EPS: 1.0e-06
+  CURVE_ITERS: 8
+  CURVE_STAGE_R_INIT:
+  - 0.04
+  - 0.038
+  - 0.035
+  - 0.032
+  - 0.03
+  - 0.028
+  - 0.026
+  - 0.024
+  CURVE_STAGE_T_INIT:
+  - 0.07
+  - 0.06
+  - 0.055
+  - 0.05
+  - 0.045
+  - 0.04
+  - 0.035
+  - 0.03
+  DEPTHS:
+  - 8
+  - 8
+  - 16
+  - 8
+  - 8
+  EMBED_DIMS:
+  - 24
+  - 48
+  - 96
+  - 48
+  - 24
+  FINAL_CLAMP_ONLY: true
+  INIT_BACKBONE_PATH: pretrained/SBC-Dehaze_Haze4K.pth
+  INPUT_RANGE: minus_one_one
+  REFINE_SCALE: 0.1
+  RESUME_PATH: ''
+  R_BIAS_INIT: 0.03
+  R_GAMMA_LIMIT: 0.18
+  R_SIGNED: true
+  STATE_EPS: 0.001
+  T_BIAS_INIT: 0.01
+  T_GAMMA_LIMIT: 0.14
+  T_ONLY_POSITIVE: false
+  USE_REFINE_HEAD: true
+  USE_DETAIL_BRANCH: true
+  DETAIL_SCALE: 0.2
+  DETAIL_GATE_INIT_BIAS: -1.25
+OPTIM:
+  BATCH_SIZE: 4
+  HEAD_LR: 0.0002
+  LR: 0.0002
+  MIN_LR: 2.0e-06
+  TRUNK_LR: 0.0002
+  WEIGHT_DECAY: 0.01
+SEED: 3407
+SYSTEM:
+  NUM_WORKERS: 8
+  VAL_NUM_WORKERS: 2
+TRAINING:
+  CLIP_GRAD: 1.0
+  DATA_MODE: ohaze
+  EMA_DECAY: 0.999
+  EPOCHS: 1000
+  FIND_UNUSED_PARAMETERS: false
+  LOSS:
+    CHAR: 1.0
+    CHAR_EPS: 0.001
+    CONTRAST_WEIGHT: 0.1
+    CONTRAST_BACKBONE_WEIGHTS: pretrained/resnet152-394f9c45.pth
+    CONTRAST_FEATURE_WEIGHTS:
+    - 0.0625
+    - 0.125
+    - 0.25
+    - 1.0
+    CURVE_TV_R: 0.0
+    CURVE_TV_STAGE_WEIGHTS:
+    - 1.0
+    - 0.9
+    - 0.8
+    - 0.7
+    - 0.55
+    - 0.45
+    - 0.35
+    - 0.25
+    CURVE_TV_T: 0.0
+    EDGE: 0.25
+    DETAIL_AUX: 0.2
+    DETAIL_GATE_REG: 0.01
+    DETAIL_GATE_TARGET: 0.22
+    SSIM: 1.0
+  USE_AMP: true
+  WARMUP_EPOCHS: 5
